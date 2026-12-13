@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>GAMMA 4.0 — Platform Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1c2e;--line:#20364d;--cyan:#00d9ff;--muted:#9ab0c7;--white:#f4f9ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#112a42 0,#07111f 58%);color:var(--white);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px max(4vw,18px);border-bottom:1px solid var(--line);background:#07111fdd;position:sticky;top:0;backdrop-filter:blur(12px)}
+.logo{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:20px}.logo span{color:white}
+button,.button{border:1px solid var(--line);background:#11243a;color:white;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer}
+button.primary,.button.primary{background:var(--cyan);color:#06121d;border-color:var(--cyan)}
+main{max-width:1200px;margin:auto;padding:28px 20px 50px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:1.8px;font-size:11px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0}.muted{color:var(--muted)}.welcome{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.statusbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.stat{flex:1 1 180px;padding:17px;background:#0d1c2e;border:1px solid var(--line);border-radius:14px}.stat strong{display:block;font-size:22px}.stat span{font-size:13px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 12px}.sectionhead h2{margin:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#0d1c2ee8;border:1px solid var(--line);border-radius:16px;padding:19px;min-height:170px;display:flex;flex-direction:column}.card .ico{font-size:25px}.card h3{margin:9px 0 5px;font-size:17px}.card p{margin:0 0 14px;color:var(--muted);font-size:13px;flex:1}.tag{align-self:flex-start;border:1px solid #31506b;border-radius:20px;padding:4px 9px;color:#b6c9dc;font-size:11px;font-weight:700}.tag.live{border-color:#087c8f;color:#67eaff}.notice{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:#0d1c2e}.error{color:#ffb7b7}.hidden{display:none!important}
+@media(max-width:560px){header{padding:12px}.brandline{font-size:12px}main{padding:22px 14px}}
+</style>
+</head>
+<body>
+<header><div class="logo">GAMMA <span>4.0</span></div><div class="brandline muted" id="userLabel">Secure platform workspace</div><div><a class="button" href="/">Home</a> <button id="logout">Sign out</button></div></header>
+<main>
+<section class="welcome"><div><div class="eyebrow">GLOBAL PLATFORM · PHASE 1</div><h1>Platform Dashboard</h1><div class="muted" id="welcomeText">Loading your secure workspace…</div></div><span class="tag live">● ACCOUNT SESSION</span></section>
+<section class="statusbar">
+<div class="stat"><strong>Free</strong><span>Current account plan</span></div>
+<div class="stat"><strong>Phase 1</strong><span>Platform foundation</span></div>
+<div class="stat"><strong>In progress</strong><span>AI tools rollout</span></div>
+</section>
+<div class="sectionhead"><h2>Platform modules</h2><span class="muted">Feature availability</span></div>
+<section class="grid">
+<article class="card"><div class="ico">👁️</div><h3>AI Vision</h3><p>Camera-based object understanding and visual intelligence workspace.</p><span class="tag">Planned</span></article>
+<article class="card"><div class="ico">🎯</div><h3>Tracking & Counting</h3><p>Live object tracking, people tracking and quantity counting tools.</p><span class="tag">Planned</span></article>
+<article class="card"><div class="ico">📊</div><h3>Reports & Analytics</h3><p>Analysis summaries, activity reports and export-ready insights.</p><span class="tag">Planned</span></article>
+<article class="card"><div class="ico">📐</div><h3>Blueprint Studio</h3><p>2D plans, 3D model concepts and labelled technical views.</p><span class="tag">Planned</span></article>
+<article class="card"><div class="ico">🤖</div><h3>JARVIS Assistant</h3><p>Conversational AI assistant for platform guidance and workflows.</p><span class="tag">Planned</span></article>
+<article class="card"><div class="ico">🔬</div><h3>Science & Knowledge Hub</h3><p>Explore explainers, reference knowledge and learning resources.</p><span class="tag">Planned</span></article>
+<article class="card"><div class="ico">🌐</div><h3>AI SEO Analyzer</h3><p>Website visibility checks, content analysis and optimization tools.</p><span class="tag">Planned</span></article>
+<article class="card"><div class="ico">👤</div><h3>Account & Subscription</h3><p>View your account identity and current access level.</p><span class="tag live">Available</span></article>
+</section>
+<div class="notice">This dashboard is the Phase 1 user workspace. Feature cards marked Planned are interface placeholders, not active services. Administrative controls, live analytics and role-based permissions will be enabled only after secure backend authorization is implemented.</div>
+<div id="errorMessage" class="notice error hidden" role="alert"></div>
+</main>
+<script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{const cfg=window.GAMMA_CONFIG||{};const err=document.getElementById('errorMessage');
+if(!cfg.url||!cfg.key||!window.supabase){err.classList.remove('hidden');err.textContent='Platform configuration is unavailable. Return to the home page and try again.';return}
+const client=window.supabase.createClient(cfg.url,cfg.key);
+client.auth.getSession().then(({data,error})=>{if(error||!data.session){window.location.replace('/');return}const u=data.session.user;document.getElementById('welcomeText').textContent='Welcome back, '+(u.user_metadata?.display_name||u.email||'GAMMA member')+'.';document.getElementById('userLabel').textContent=u.email||'Signed-in account';});
+client.auth.onAuthStateChange((_event,session)=>{if(!session)window.location.replace('/')});
+document.getElementById('logout').addEventListener('click',async()=>{await client.auth.signOut();window.location.replace('/')});
+})();
+</script>
+</body></html>
