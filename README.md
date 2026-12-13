@@ -26,9 +26,9 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload
 ```
-Open `/docs` for API docs.
+Open the platform home page at `/` and `/docs` for interactive API docs. The web UI supports account registration, sign-in, email verification-token submission, viewing account/plan status, and starting configured Premium checkout.
 
-## Routes
+## Web frontend\n- Responsive landing page and account UI: `app/static/index.html`\n- Served by FastAPI at `/`; API endpoints and `/docs` remain available.\n- The frontend calls the same-origin API and stores the JWT in browser local storage. For production, consider secure HttpOnly cookie/session architecture and a frontend security review.\n\n## Routes
 - `POST /auth/register`
 - `POST /auth/login`
 - `GET /auth/me`
