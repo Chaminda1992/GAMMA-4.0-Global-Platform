@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>GAMMA 4.0 — Global AI Platform</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1c2e;--line:#20364d;--cyan:#00d9ff;--muted:#9ab0c7;--white:#f4f9ff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui, sans-serif;background:radial-gradient(ellipse at top,#112a42 0,#07111f 55%);color:var(--white);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,20px);border-bottom:1px solid var(--line)}.logo{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:20px}.logo span{color:white}
+button{border:1px solid var(--line);background:#11243a;color:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}button.primary{background:var(--cyan);color:#06121d;border-color:var(--cyan)}
+main{max-width:1000px;margin:auto;padding:35px 20px}.hero{padding:25px 0 35px;max-width:750px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:13px}h1{font-size:clamp(38px,7vw,66px);line-height:1.04;margin:12px 0}h2{font-size:25px}.lead{color:var(--muted);font-size:18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0}.card,.panel{background:#0d1c2ee8;border:1px solid var(--line);border-radius:18px;padding:22px}.card p,.muted{color:var(--muted)}.price{font-size:29px;font-weight:900}.panel{max-width:560px;margin:20px auto}.hidden{display:none!important}label{display:block;color:var(--muted);font-size:14px;margin:12px 0 5px}input{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#07111f;color:white;font-size:16px}form button{width:100%;margin-top:16px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}.tabs .active{border-color:var(--cyan);color:var(--cyan)}.message{color:var(--cyan);overflow-wrap:anywhere;margin-top:12px}.status{padding:13px;border-radius:10px;background:#122b40;margin:12px 0}footer{text-align:center;color:var(--muted);padding:28px;border-top:1px solid var(--line)}a{color:var(--cyan)}@media(max-width:600px){header{padding:14px}main{padding-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">GAMMA <span>4.0</span></div><nav><button id="signInTop">Sign in</button> <button class="primary" id="joinTop">Get started</button></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">GLOBAL AI PLATFORM · PHASE 1</div><h1>One platform.<br>Infinite possibilities.</h1><p class="lead">A secure foundation for AI-powered tools, vision experiences and intelligent workflows — built for a global community.</p><button class="primary" id="joinHero">Create your free account</button></section>
+<section><h2>Choose your access</h2><div class="cards">
+<article class="card"><div class="eyebrow">START HERE</div><h3>Free</h3><div class="price">$0</div><p>Create a global account and start with the platform foundation.</p><button class="primary" id="freeJoin">Start for free</button></article>
+<article class="card"><div class="eyebrow">COMING NEXT</div><h3>Premium</h3><div class="price">Coming soon</div><p>Premium subscription and international checkout will be enabled after secure billing setup.</p><button id="premiumInfo">Premium details</button></article>
+<article class="card"><div class="eyebrow">ROADMAP</div><h3>AI Vision & Tools</h3><p>Designed to expand into camera intelligence, AI assistant features and connected workflows.</p></article>
+</div></section>
+<section id="authPanel" class="panel hidden"><div class="tabs"><button id="loginTab" class="active">Sign in</button><button id="registerTab">Create account</button></div>
+<form id="loginForm"><label>Email</label><input name="email" type="email" autocomplete="email" required><label>Password</label><input name="password" type="password" autocomplete="current-password" required><button class="primary">Sign in</button></form>
+<form id="registerForm" class="hidden"><label>Display name</label><input name="display_name" maxlength="80" autocomplete="name"><label>Email</label><input name="email" type="email" autocomplete="email" required><label>Password (minimum 12 characters)</label><input name="password" type="password" minlength="12" autocomplete="new-password" required><button class="primary">Create free account</button><p class="muted">Email confirmation may be required. Configure Supabase Auth email settings before public launch.</p></form><div id="authMessage" class="message" role="status"></div></section>
+<section id="accountPanel" class="panel hidden"><h2>Your GAMMA account</h2><div id="accountInfo" class="status"></div><button id="logout">Sign out</button></section>
+</main><footer>GAMMA 4.0 Global Platform · Free-first foundation</footer>
+<script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{const cfg=window.GAMMA_CONFIG||{};const msg=document.getElementById('authMessage');const authPanel=document.getElementById('authPanel'),accountPanel=document.getElementById('accountPanel');
+if(!cfg.url||!cfg.key||!window.supabase){msg.textContent='Platform setup is not complete yet. Please check back soon.';document.getElementById('signInTop').disabled=true;document.getElementById('joinTop').disabled=true;return}
+const client=window.supabase.createClient(cfg.url,cfg.key);
+function openAuth(mode){authPanel.classList.remove('hidden');accountPanel.classList.add('hidden');setMode(mode);authPanel.scrollIntoView({behavior:'smooth',block:'center'})}
+function setMode(mode){document.getElementById('loginForm').classList.toggle('hidden',mode!=='login');document.getElementById('registerForm').classList.toggle('hidden',mode!=='register');document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');msg.textContent=''}
+async function showSession(session){if(!session){accountPanel.classList.add('hidden');return}authPanel.classList.add('hidden');accountPanel.classList.remove('hidden');const u=session.user;const {data}=await client.from('profiles').select('display_name').eq('id',u.id).maybeSingle();document.getElementById('accountInfo').textContent='Email: '+u.email+' · Plan: Free'+(data&&data.display_name?' · Name: '+data.display_name:'')}
+document.getElementById('signInTop').onclick=()=>openAuth('login');document.getElementById('joinTop').onclick=document.getElementById('joinHero').onclick=document.getElementById('freeJoin').onclick=()=>openAuth('register');
+document.getElementById('premiumInfo').onclick=()=>{alert('Premium checkout is planned. Payments are not enabled yet. No payment will be requested in this phase.')};
+document.getElementById('loginTab').onclick=()=>setMode('login');document.getElementById('registerTab').onclick=()=>setMode('register');
+document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {data,error}=await client.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});msg.textContent=error?error.message:'Signed in.';if(data.session)showSession(data.session)};
+document.getElementById('registerForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {data,error}=await client.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{display_name:f.get('display_name')||''}}});msg.textContent=error?error.message:(data.session?'Account created.':'Account created. Check your email to confirm your address.');if(data.session)showSession(data.session)};
+document.getElementById('logout').onclick=async()=>{await client.auth.signOut();accountPanel.classList.add('hidden');openAuth('login')};
+client.auth.getSession().then(({data})=>showSession(data.session));client.auth.onAuthStateChange((_event,session)=>showSession(session));
+})();
+</script>
+</body></html>
