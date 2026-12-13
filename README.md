@@ -10,13 +10,13 @@ Starter backend foundation for a public platform with Free + Premium plans and i
 - Password hashing with Argon2
 - Stripe Checkout + signed webhook endpoint
 
-## Important
-This is a starter implementation, not a fully audited production deployment. Before public launch:
-- configure HTTPS, secrets, email provider and Stripe live keys
-- add rate limiting, monitoring, backups and security review
-- run Alembic migrations and automated tests
-- implement a real email delivery adapter and password-reset email flow
-- test Stripe webhook replay/idempotency and subscription lifecycle
+## CI and tests
+- GitHub Actions: `.github/workflows/phase1-ci.yml`
+- Smoke tests: `tests/test_phase1_smoke.py`
+- CI installs requirements and pytest/httpx, then runs `pytest -q`.
+
+## Production readiness
+This is a starter implementation, not a fully audited production deployment. Read `docs/PHASE1_SECURITY_READINESS.md` for required launch gates. Key remaining items include real transactional email, rate limiting, Alembic migrations, Stripe event idempotency and subscription lifecycle handling, production secrets, HTTPS, monitoring, backups, and security review.
 
 ## Run locally
 ```bash
@@ -32,7 +32,7 @@ Open `/docs` for API docs.
 - `POST /auth/register`
 - `POST /auth/login`
 - `GET /auth/me`
-- `POST /auth/verify-email` (token placeholder; email delivery adapter still required)
+- `POST /auth/verify-email` (email delivery adapter still required)
 - `POST /auth/password-reset/request`
 - `POST /auth/password-reset/confirm`
 - `GET /plans`
