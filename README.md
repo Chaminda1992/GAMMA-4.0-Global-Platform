@@ -15,7 +15,7 @@ Starter backend foundation for a public platform with Free + Premium plans and i
 - Smoke tests: `tests/test_phase1_smoke.py`
 - CI installs requirements and pytest/httpx, then runs `pytest -q`.
 
-## Production readiness
+## Hosting\n- Docker image definition: `Dockerfile`\n- Render Blueprint: `render.yaml`\n- Hosting walkthrough and launch limitations: `docs/DEPLOYMENT_GUIDE.md`\n\n## Production readiness
 This is a starter implementation, not a fully audited production deployment. Read `docs/PHASE1_SECURITY_READINESS.md` for required launch gates. Key remaining items include real transactional email, rate limiting, Alembic migrations, Stripe event idempotency and subscription lifecycle handling, production secrets, HTTPS, monitoring, backups, and security review.
 
 ## Run locally
