@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./gamma.db"
     jwt_secret: str = "development-only-change-this-secret"
     jwt_expire_minutes: int = 30
+    admin_email: str = ""
     stripe_secret_key: str = ""
     stripe_webhook_secret: str = ""
     stripe_price_premium_monthly: str = ""
