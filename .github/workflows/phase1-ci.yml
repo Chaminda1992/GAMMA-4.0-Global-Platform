@@ -24,6 +24,7 @@ jobs:
           pip install pytest httpx
       - name: Run tests
         env:
+          PYTHONPATH: .
           APP_ENV: test
           DATABASE_URL: sqlite:///./gamma-ci.db
           JWT_SECRET: ci-only-secret-change-before-deployment
